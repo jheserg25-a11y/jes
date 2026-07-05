@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="UTF-8">
+ <link rel="stylesheet" href="style.css">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title></title>
+</head>
+
+<body>
+ <div class="outer-container">
+  <div class="inner-container">
+   
+   <div class="header"> 
+   <h1 style="text-align:right;"></h1>
+   <img class="header-responsive-image" src="nicole1.png" alt="Header Image">
+
+   </div>
+   
+   <div class="column">
+    
+    <div class="column-one">
+     <div class="one-likes">
+      <div class="likes-title">Currently Into</div>
+      <div class="likes-item"><strong>Artist:</strong> <br>
+      <label style="font-size:12px;">GFRIEND</label>
+      </div>
+      <div class="likes-item"><strong>Song on Repeat:</strong> <br>
+      <label style="font-size:12px;">Olivia Rodrigio - Drop Dead</label></div>
+
+     </div>
+     
+     <div class="one-message">
+      <div class="message-title"> Left a Message</div>
+     </div>
+    </div>
+    
+     <!-- COLUMN TWO -->
+    <div class="column-two">
+     <section id="home" class="active">
+      <h4> Hi!</h4>
+      <h5>Welcome to my little corner.</h5>
+      <h5>I am actually have been bored lately so I decided to try creating website. I really don't know what to put here so bear with me please.</h5>
+      <h5>Anyway, feel free to check things around.</h5>
+      
+     </section>
+     
+     <section id="about-me">About Me
+     <h6> Jeslyn Erguiza <br>
+     jes <br> March 25, 1999 <br> Registered Psychometrian <br> watercolor <br> </h6>
+     </section>
+     
+     <section id="craft">Craft</section>
+     <section id="thoughts">thoughts</section>
+    </div>
+
+  <!-- COLUMN THREE -->
+    <div class="column-three">
+     <div class="three-nav">
+      <div class="nav-title">Navigation</div>
+      <nav>
+       <ul>
+        <li><a href="home" class="nav-link active" data-target="home">Home</a></li>
+        <li><a href="about-me" class="nav-link " data-target="about-me">About Me</a></li>
+        <li><a href="craft" class="nav-link" data-target="craft">Craft</a></li>
+        <li><a href="thoughts"class="nav-link" data-target="thoughts">Thoughts</a></li>
+        </ul>
+       </nav>
+     </div>
+     <div class="three-random">3-2</div>
+    </div>
+   </div>
+   
+  </div>
+ </div>
+</body>
+ <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.column-two section');
+    
+        navLinks.forEach(link => {
+     link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-target');
+      
+      sections.forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+      navLinks.forEach(l => l.classList.toggle('active', l === link));
+      document.querySelector('.column-two').scrollTop = 0;
+     });
+    });
+ </script> 
+</html>
